@@ -27,7 +27,9 @@ The corner window grows from a chat toy into a small companion.
 ### Fixes
 
 - Long replies no longer cut off mid-word in her voice; the clip stops at a sentence end.
+- A recording with no speech now answers `I didn't catch that`; before, the empty answer was lost and the page stayed on LISTENING.
 - A failed Whisper start no longer leaves a second copy of the helper running.
+- Her movie comments no longer guess what the film shows or sounds like.
 - Poke, idle, and movie lines keep their place and style after a restart.
 
 ## 1.1.2 — 2026-11-11

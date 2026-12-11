@@ -59,7 +59,8 @@ export async function movieComment(context: MovieContext): Promise<string> {
   const system = [
     (cfg.system_prompt || '').trim(),
     `Right now you are watching "${title}" with senpai, near minute ${minute}${total ? ` of about ${total}` : ''}.`,
-    'You cannot see or hear the film. React to the moment, tease senpai, or ask what just happened.',
+    'You cannot see or hear the film. Never describe its picture or its sound, and never guess them.',
+    'React to the moment, tease senpai, or ask what just happened.',
     'Say one or two short spoken sentences, ten to thirty-five words, with an opinion or a question.',
     'Never invent plot details, and use no stage directions and no lists.',
   ]

@@ -53,10 +53,7 @@ def _listen(cfg):
     try:
         with contextlib.redirect_stdout(sys.stderr):
             wav = asr.listen()  # hands-free: stops after you pause
-            if not wav:
-                _emit({"text": ""})
-                return
-            text = asr.transcribe(wav, cfg)
+            text = asr.transcribe(wav, cfg) if wav else ""
     except Exception as error:
         _emit({"error": f"Speech recognition failed: {type(error).__name__}."})
         return
