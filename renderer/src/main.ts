@@ -26,6 +26,7 @@ const movieLayer = document.querySelector<HTMLElement>('#movie-layer')!;
 const moviePlayer = document.querySelector<HTMLVideoElement>('#movie-player')!;
 const movieStart = document.querySelector<HTMLElement>('#movie-start')!;
 const moviePick = document.querySelector<HTMLButtonElement>('#movie-pick')!;
+const movieError = document.querySelector<HTMLElement>('#movie-error')!;
 const movieFile = document.querySelector<HTMLInputElement>('#movie-file')!;
 const movieReact = document.querySelector<HTMLButtonElement>('#movie-react')!;
 const movieExit = document.querySelector<HTMLButtonElement>('#movie-exit')!;
@@ -354,6 +355,7 @@ function loadMovie(file: File): void {
       .replace(/[._]+/g, ' ')
       .trim() || 'this movie';
   movieUrl = URL.createObjectURL(file);
+  movieError.textContent = '';
   moviePlayer.src = movieUrl;
   movieStart.hidden = true;
   void moviePlayer.play().catch(() => {});
@@ -463,6 +465,17 @@ moviePlayer.addEventListener('pause', () => {
 moviePlayer.addEventListener('ended', () => {
   stopCommentTimer();
   void requestComment(true);
+});
+
+// A bad or unsupported file must say so instead of showing a black stage.
+moviePlayer.addEventListener('error', () => {
+  if (!movieActive || !moviePlayer.getAttribute('src')) return;
+  stopCommentTimer();
+  movieError.textContent =
+    moviePlayer.error?.code === MediaError.MEDIA_ERR_SRC_NOT_SUPPORTED
+      ? 'That file is not a video this app can play. Use an MP4 (H.264) or a WebM file.'
+      : 'That file did not play. Try another MP4 or WebM file.';
+  movieStart.hidden = false;
 });
 
 movieReact.addEventListener('click', () => {
