@@ -11,7 +11,7 @@ Vesper's exported model remains at `models/character.vrm`; its editable VRoid so
 3. Run `Start Vesper.bat` or, from a terminal, `uv run main.py --tts fish`.
 4. Open `http://127.0.0.1:8080` and click the page once to enable audio. Use the terminal to press Enter, talk, then press Enter to stop — or type a message and press Enter to send text without the mic.
 
-Local models live in `llm-models/` because `OLLAMA_MODELS` points there (user environment variable); Ollama's default store was copied into it so `llama3.2` is found.
+Local models live in `llm-models/`. Set `OLLAMA_MODELS` to `D:\Downloads\Vesper Chatbot\llm project\llm-models` (user environment variable); Ollama's default store was copied into it so `llama3.2` is found.
 
 If you prefer local GPT-SoVITS, start its local API and run `uv run main.py --tts sovits`. The copied public sample voice is configured for that mode.
 

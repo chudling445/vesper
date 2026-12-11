@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0c0b10" />
+    <title>Vesper — Moonlit Atelier</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/",
+          "@pixiv/three-vrm": "https://cdn.jsdelivr.net/npm/@pixiv/three-vrm@3.5.5/lib/three-vrm.module.min.js"
+        }
+      }
+    </script>
+    <script type="module" src="/avatar.js"></script>
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body data-theme="velvet">
+    <div class="grain" aria-hidden="true"></div>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Vesper home">
+          <span class="brand-emblem" aria-hidden="true"><i></i><b>✦</b></span>
+          <span class="brand-name">VESPER<span> / </span>ATELIER</span>
+        </a>
+        <div class="topbar-right">
+          <span class="edition">PERSONAL BUILD <b>NO. 01</b></span>
+          <div class="theme-dock" id="theme-dock">
+            <button class="theme-toggle" id="theme-toggle" type="button" aria-expanded="false" aria-controls="theme-menu" title="Change the site palette · press T">
+              <span class="theme-swatch" id="theme-swatch" aria-hidden="true"></span>
+              <span>THEME <i>/</i> <b id="theme-name">VELVET</b></span>
+              <kbd>T</kbd><span class="theme-chevron" aria-hidden="true">⌄</span>
+            </button>
+            <div class="theme-menu" id="theme-menu" role="group" aria-label="Choose a color theme" hidden>
+              <div class="theme-menu-heading">CHOOSE YOUR ATMOSPHERE</div>
+              <button class="theme-option" type="button" data-theme-option="velvet" aria-pressed="true"><span class="palette-dot velvet-dot"></span><span class="theme-option-copy"><b>Velvet</b><small>Violet hour</small></span><span class="theme-check">✦</span></button>
+              <button class="theme-option" type="button" data-theme-option="petal" aria-pressed="false"><span class="palette-dot petal-dot"></span><span class="theme-option-copy"><b>Petal</b><small>Soft rebellion</small></span><span class="theme-check">✦</span></button>
+              <button class="theme-option" type="button" data-theme-option="moonstone" aria-pressed="false"><span class="palette-dot moonstone-dot"></span><span class="theme-option-copy"><b>Moonstone</b><small>Quiet clarity</small></span><span class="theme-check">✦</span></button>
+              <button class="theme-option" type="button" data-theme-option="jade" aria-pressed="false"><span class="palette-dot jade-dot"></span><span class="theme-option-copy"><b>Jade</b><small>Midnight garden</small></span><span class="theme-check">✦</span></button>
+              <div class="theme-menu-foot">PRESS <kbd>T</kbd> TO CYCLE PALETTES</div>
+            </div>
+          </div>
+          <div class="local-status"><span class="status-dot"></span> PRIVATE SESSION</div>
+        </div>
+      </header>
+
+      <section class="workspace" aria-label="Chat with Vesper">
+        <aside class="character-panel">
+          <div class="stage-heading">
+            <div><span class="section-index">01</span><span class="section-title">THE CHARACTER</span></div>
+            <span class="stage-state"><span class="live-pip"></span> STAGE READY</span>
+          </div>
+          <div class="scene" id="scene">
+            <div class="scene-grid" aria-hidden="true"></div>
+            <canvas id="avatar-canvas" aria-label="3D character viewer"></canvas>
+            <video id="movie-player" class="movie-player" controls playsinline preload="metadata"></video>
+            <div class="movie-drop" id="movie-drop" hidden>
+              <div class="movie-drop-mark" aria-hidden="true">▶</div>
+              <p class="movie-drop-title">Let’s watch something.</p>
+              <p class="movie-drop-copy">Drop a video here, or <button class="movie-pick" id="movie-pick" type="button">choose a file</button>.</p>
+              <p class="movie-drop-hint">THE MOVIE STAYS ON THIS COMPUTER · VESPER WILL WATCH IT WITH YOU</p>
+              <p class="movie-drop-error" id="movie-drop-error" role="alert"></p>
+            </div>
+            <div class="movie-bar" id="movie-bar">
+              <span class="movie-live"><i></i> CO-WATCHING</span>
+              <button class="movie-action" id="movie-new" type="button">NEW MOVIE</button>
+              <button class="movie-action" id="movie-exit" type="button">LEAVE</button>
+            </div>
+            <div class="watch-caption" id="watch-caption">VESPER IS WATCHING WITH YOU</div>
+            <div class="scene-vignette" aria-hidden="true"></div>
+            <div class="model-placeholder" id="model-placeholder">
+              <div class="orbit-mark" aria-hidden="true"><span class="orbit-ring ring-one"></span><span class="orbit-ring ring-two"></span><span class="orbit-star">✦</span></div>
+              <p class="placeholder-kicker">THE STAGE IS YOURS</p>
+              <p class="placeholder-title">Bring Vesper to life.</p>
+              <p class="placeholder-copy">Export your avatar as VRM and place it in<br /><code>models/character.vrm</code></p>
+            </div>
+            <div class="scene-meta scene-meta-top"><span>FIG. 01</span><span>VRM VIEWPORT</span></div>
+            <div class="stage-tools">
+              <button class="stage-watch" id="watch-movie" type="button" title="Play a movie and watch it with Vesper">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v13H4zM9 9l6 3-6 3z" /></svg>
+                <span>WATCH WITH ME</span>
+              </button>
+              <button class="stage-folder" id="open-model-folder" type="button" title="Open the folder for your VRM model">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5h6l2 2h9v9h-17zM3.5 7.5v-2h7l2 2" /></svg>
+                <span>OPEN MODEL FOLDER</span>
+              </button>
+            </div>
+            <div class="scene-controls"><span>DRAG</span> ROTATE <i>·</i> <span>SCROLL</span> ZOOM</div>
+            <div class="stage-base" aria-hidden="true"><span></span></div>
+          </div>
+
+          <div class="profile-card">
+            <div class="profile-main">
+              <div class="profile-sigil" aria-hidden="true">V<span>✦</span></div>
+              <div class="profile-copy">
+                <div class="profile-name">Vesper <span class="adult-mark">ADULT</span></div>
+                <div class="profile-subtitle">your favorite philosophical menace</div>
+              </div>
+              <div class="mood-mark" title="Currently pondering existence">☾<span>THINKING</span></div>
+            </div>
+            <div class="trait-row"><span>BRATTY</span><b>✦</b><span>SOFT-HEARTED</span><b>✦</b><span>QUESTIONABLY WISE</span></div>
+            <div class="character-quote"><span class="quote-rule"></span><p>“If nothing matters, darling, why are you trying so hard?”</p></div>
+          </div>
+          <div class="local-note"><span class="local-icon">⌂</span> RUNNING ON THIS COMPUTER <span class="local-divider">/</span> MODEL STAYS IN YOUR FOLDER</div>
+        </aside>
+
+        <section class="chat-panel" aria-label="Conversation">
+          <div class="chat-heading">
+            <div class="chat-title-wrap">
+              <div class="eyebrow"><span class="eyebrow-dash"></span> AFTER HOURS / OPEN CONVERSATION</div>
+              <h1>A mind to<br class="mobile-break" /> <em>challenge yours.</em></h1>
+              <p class="chat-subtitle">A little mischief. A little meaning. Your move.</p>
+            </div>
+            <div class="heading-actions">
+              <div class="connection-chip"><span class="connection-star">✦</span> ONLINE WITH YOU</div>
+              <button class="icon-button" id="clear-chat" type="button" title="Clear conversation" aria-label="Clear conversation">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6m4-6v6M6 7l1 13h10l1-13M9 7V4h6v3" /></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="messages" id="messages" aria-live="polite" aria-label="Messages">
+            <div class="welcome-card" id="welcome-card">
+              <div class="welcome-ornament" aria-hidden="true"><span></span>✦<span></span></div>
+              <p class="welcome-title">Well? Don’t keep me waiting.</p>
+              <p class="welcome-copy">Bring me a question, a dilemma, or a thought you can’t quite shake. I’ll be nice about it. Probably.</p>
+              <div class="suggestions-label">A FEW PLACES TO BEGIN</div>
+              <div class="suggestions">
+                <button class="suggestion" type="button"><span>01</span> What makes a life meaningful?</button>
+                <button class="suggestion" type="button"><span>02</span> Give me a gentle reality check</button>
+                <button class="suggestion" type="button"><span>03</span> Tell me a thought you can’t prove</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="composer-wrap">
+            <form class="composer" id="chat-form">
+              <span class="composer-sigil" aria-hidden="true">✦</span>
+              <textarea id="message-input" rows="1" maxlength="4000" placeholder="Say something worth my attention…" aria-label="Your message"></textarea>
+              <button class="send-button" id="send-button" type="submit" aria-label="Send message">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12h14M12.5 5.5l6.5 6.5-6.5 6.5" /></svg>
+              </button>
+            </form>
+            <div class="composer-foot"><span>ENTER TO SEND <i>·</i> SHIFT + ENTER FOR A NEW LINE</span><span id="connection-label">YOUR TURN</span></div>
+          </div>
+          <div class="fine-print"><span>✦</span> VESPER IS AN AI CHARACTER. THE CONVERSATION IS YOURS.</div>
+        </section>
+      </section>
+      <footer class="footer"><span>VESPER <i>—</i> A SMALL, PRIVATE UNIVERSE</span><span>KEEP THE SOURCE MODEL <code>.VROID</code> <i>·</i> EXPORT <code>.VRM</code> TO UPDATE THE VIEWER</span></footer>
+    </main>
+    <input type="file" id="movie-file" accept="video/*" hidden />
+  </body>
+</html>

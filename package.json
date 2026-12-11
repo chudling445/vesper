@@ -1,0 +1,26 @@
+{
+  "name": "vesper-desktop",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Vesper, a small desktop mate with a VRM avatar and a local chat dock.",
+  "main": "dist/main/main.js",
+  "type": "commonjs",
+  "scripts": {
+    "build:main": "tsc -p tsconfig.json",
+    "build:renderer": "vite build",
+    "build": "npm run build:main && npm run build:renderer",
+    "start": "node scripts/start-desktop.mjs",
+    "capture": "node scripts/start-desktop.mjs --capture=phase1.png"
+  },
+  "dependencies": {
+    "@pixiv/three-vrm": "^3.5.5",
+    "three": "^0.180.0",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "electron": "^45.7.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2"
+  }
+}

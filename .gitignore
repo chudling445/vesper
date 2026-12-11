@@ -1,20 +1,32 @@
 # your API keys
 .env
 
+# logs
+*.log
+
 # runtime files
 chat_history.json
 memory.json
 client/audio/
 .venv/
 __pycache__/
+*.pyc
 
-# local Ollama models (OLLAMA_MODELS points here; these are gigabytes)
+# local Ollama models (OLLAMA_MODELS points at llm project/llm-models; these are gigabytes)
 llm-models/
 
-# Personal character assets stay local; they are not part of the app release.
+# Personal character assets stay local; they are not part of an app release.
 /models/*.vrm
 /model.vroid
 
 # local dev workspace
 /.work/
 .tls/
+
+# desktop build
+node_modules/
+dist/
+preview.png
+phase1.png
+
+models/

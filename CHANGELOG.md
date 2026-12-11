@@ -1,5 +1,35 @@
 # Changelog
 
+## Desktop mate 0.1.0 — 2026-12-11
+
+The corner window grows from a chat toy into a small companion.
+
+### Phase 1 — the window
+
+- A small, transparent, always-on-top window with the real VRM avatar, a chat dock below her, and the local Ollama model.
+- Tray icon, hide instead of quit, remembered corner, and a launcher that retries without the Chromium sandbox when this folder blocks it.
+
+### Phase 2 — her voice and movie night
+
+- Fish Audio speaks every reply, with the key kept in the main process. The speaker button mutes her.
+- Watch a film from this computer in the window. She comments every minute or so, on demand, and at the end, and the words show in the chat.
+
+### Phase 3 — her ears
+
+- Press the mic and talk. A local Whisper helper in `.venv` turns speech into text and the turn continues like typed chat. The helper starts once and stops with the app.
+
+### Phase 4 — small habits
+
+- Her face follows her words, then fades back to a smile.
+- Click her to poke her: a short line, a new face, no voice cost.
+- Every six to eleven idle minutes she may say one short line on her own. Text only.
+
+### Fixes
+
+- Long replies no longer cut off mid-word in her voice; the clip stops at a sentence end.
+- A failed Whisper start no longer leaves a second copy of the helper running.
+- Poke, idle, and movie lines keep their place and style after a restart.
+
 ## 1.1.2 — 2026-11-11
 
 Idle motion that reads as human, plus the fixes found in the same pass.

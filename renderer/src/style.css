@@ -1,0 +1,413 @@
+:root {
+  color-scheme: dark;
+  --paper: #f6effb;
+  --muted: #a99ab6;
+  --line: rgba(226, 190, 245, 0.18);
+  --orchid: #d9a1e6;
+  --rose: #efb2cd;
+  --mono: ui-monospace, "Cascadia Mono", "Segoe UI Mono", monospace;
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: transparent;
+}
+
+body {
+  color: var(--paper);
+  font: 12px/1.5 "Segoe UI", system-ui, sans-serif;
+  user-select: none;
+}
+
+.dragbar {
+  position: fixed;
+  z-index: 30;
+  inset: 0 0 auto;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 5px;
+  -webkit-app-region: drag;
+}
+
+.grip {
+  position: absolute;
+  left: 50%;
+  top: 7px;
+  width: 32px;
+  height: 3px;
+  border-radius: 2px;
+  background: #d9b6e655;
+  transform: translateX(-50%);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.dragbar:hover .grip { opacity: 1; }
+
+.close {
+  -webkit-app-region: no-drag;
+  width: 21px;
+  height: 21px;
+  border: 0;
+  border-radius: 7px;
+  background: #1a1420aa;
+  color: #cbb7d6;
+  font: 14px/1 "Segoe UI", sans-serif;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.18s, background 0.18s;
+}
+
+.dragbar:hover .close { opacity: 1; }
+.close:hover { background: #2c1d36; color: #fff; }
+
+.mate {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.stage {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+#avatar-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+}
+
+.loader {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 8px;
+  color: #cdb8da;
+  font: 8px var(--mono);
+  letter-spacing: 0.16em;
+  background: radial-gradient(circle at 50% 52%, #2b1c3655, transparent 66%);
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.loader.hidden { opacity: 0; }
+.loader span { color: var(--rose); font-size: 16px; animation: shimmer 2.4s ease-in-out infinite; }
+.loader p { margin: 0; }
+
+/* Movie night: the film fills the stage, her chat dock stays below. */
+.movie-layer {
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  display: none;
+  overflow: hidden;
+  background: #05030a;
+}
+
+body.movie-mode .movie-layer { display: block; }
+body.movie-mode #avatar-canvas,
+body.movie-mode .loader { visibility: hidden; }
+
+#movie-player {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  background: #000;
+}
+
+.movie-start {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 9px;
+  padding: 18px;
+  text-align: center;
+  background: radial-gradient(ellipse at 50% 42%, #35244366, #08070cf2 74%);
+}
+
+.movie-start[hidden] { display: none; }
+
+.movie-title {
+  margin: 0;
+  color: #f6eef7;
+  font: 7px var(--mono);
+  letter-spacing: 0.18em;
+}
+
+.movie-copy {
+  max-width: 230px;
+  margin: 0;
+  color: #b6a9bd;
+  font-size: 9.5px;
+  line-height: 1.6;
+}
+
+.movie-pick {
+  padding: 7px 12px;
+  border: 1px solid #e7a9e866;
+  border-radius: 8px;
+  background: #1a1223;
+  color: #efc8eb;
+  font: 7px var(--mono);
+  letter-spacing: 0.12em;
+  cursor: pointer;
+}
+
+.movie-pick:hover { background: #2a1d33; color: #fff; }
+
+.movie-bar {
+  position: absolute;
+  z-index: 7;
+  top: 6px;
+  right: 6px;
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.movie-bar button {
+  padding: 5px 7px;
+  border: 1px solid #e2bef51f;
+  border-radius: 6px;
+  background: #0e0b14dd;
+  color: #d6c3e1;
+  font: 6px var(--mono);
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+
+.movie-bar button:hover { background: #241a2e; color: #fff; }
+
+.movie-live {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 7px;
+  border: 1px solid #e2bef51f;
+  border-radius: 6px;
+  background: #0e0b14dd;
+  color: #e3b7e0;
+  font: 6px var(--mono);
+  letter-spacing: 0.08em;
+}
+
+.movie-live i {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #ef8f9f;
+  box-shadow: 0 0 7px #ef8f9f99;
+}
+
+.chat {
+  position: relative;
+  flex: 0 0 auto;
+  height: 44%;
+  min-height: 190px;
+  margin: 0 8px 8px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: linear-gradient(160deg, #17111ee8, #0e0a14f5);
+  box-shadow: 0 18px 50px #00000066, inset 0 0 32px #00000033;
+  backdrop-filter: blur(18px);
+}
+
+.chat::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 82% -20%, #e0a2dd22, transparent 55%);
+}
+
+.chat-head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 11px 8px;
+  border-bottom: 1px solid #e2bef51a;
+  color: #d6c3e1;
+  font: 7px var(--mono);
+  letter-spacing: 0.16em;
+}
+
+.chat-head .dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #a4d9c0;
+  box-shadow: 0 0 8px #a4d9c07a;
+}
+
+#model-chip {
+  margin-left: auto;
+  color: #7f7288;
+  font-size: 6px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.head-button {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 1px solid #e2bef51a;
+  border-radius: 6px;
+  background: #0f0b15;
+  color: #cdb8da;
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s, background 0.15s;
+}
+
+.head-button:hover { color: #fff; border-color: #d9a1e666; }
+.head-button.on { color: #241428; background: linear-gradient(140deg, #ecc4e8, #c793d6); border-color: transparent; }
+.head-button.off { color: #6b5f75; }
+
+#messages {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 9px 10px;
+  scrollbar-width: thin;
+  scrollbar-color: #5a4563 transparent;
+}
+
+.msg {
+  max-width: 93%;
+  padding: 7px 9px;
+  border: 1px solid #e2bef512;
+  border-radius: 10px;
+  background: #211a2a;
+  color: #efe6f5;
+  font-size: 10.5px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  user-select: text;
+  animation: appear 0.18s ease-out;
+}
+
+.msg.user {
+  align-self: flex-end;
+  border-color: #d9a1e62e;
+  background: #2a2036;
+}
+
+.msg.assistant { border-left: 1px solid #d9a1e680; }
+.msg.watching { background: #241a2b; border-left-color: #efb2cd99; }
+.msg.idle { background: #1d1626; border-left-color: #bf9aff66; color: #ded0e8; }
+.msg.poke { background: #241a2b; border-left-color: #efb2cd88; color: #f2e5f2; }
+.msg.typing { color: #b9a6c4; letter-spacing: 3px; }
+.msg.error { border-color: #f0a6a64d; background: #2a1a20; color: #f2c3c3; }
+
+form {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  padding: 7px 8px 8px;
+  border-top: 1px solid #e2bef51a;
+}
+
+textarea {
+  flex: 1;
+  min-height: 30px;
+  max-height: 76px;
+  padding: 7px 8px;
+  resize: none;
+  border: 1px solid #e2bef526;
+  border-radius: 9px;
+  outline: 0;
+  background: #0c0911;
+  color: #f8f1fd;
+  font: 10.5px/1.5 "Segoe UI", system-ui, sans-serif;
+  user-select: text;
+}
+
+textarea::placeholder { color: #7f7288; }
+textarea:focus { border-color: #d9a1e680; box-shadow: 0 0 0 2px #d9a1e612; }
+
+.send {
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 9px;
+  background: linear-gradient(140deg, #ecc4e8, #c793d6);
+  color: #221424;
+  font: 15px/1 "Segoe UI", sans-serif;
+  cursor: pointer;
+  transition: filter 0.18s, transform 0.18s;
+}
+
+.send:hover { filter: brightness(1.08); transform: translateY(-1px); }
+.send:disabled { opacity: 0.4; cursor: wait; }
+
+.mic {
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid #e2bef526;
+  border-radius: 9px;
+  background: #1a1223;
+  color: #cdb8da;
+  cursor: pointer;
+  transition: color 0.18s, border-color 0.18s, background 0.18s;
+}
+
+.mic:hover { color: #fff; border-color: #d9a1e666; }
+.mic:disabled { opacity: 0.4; cursor: wait; }
+.mic.listening {
+  background: linear-gradient(140deg, #ecc4e8, #c793d6);
+  border-color: transparent;
+  color: #221424;
+  animation: listening 1.2s ease-in-out infinite;
+}
+
+@keyframes listening {
+  0%, 100% { box-shadow: 0 0 0 0 #d9a1e655; }
+  50% { box-shadow: 0 0 0 6px #d9a1e600; }
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(3px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shimmer {
+  0%, 100% { opacity: 0.65; transform: scale(0.96); }
+  50% { opacity: 1; transform: scale(1.06); }
+}
